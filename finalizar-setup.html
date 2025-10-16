@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finalizar Setup Supabase</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; cursor: pointer; margin: 10px 0; }
+        button:hover { background: #45a049; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Finalizar Setup Supabase</h1>
+    
+    <h2>Status Atual:</h2>
+    <div id="status"></div>
+    
+    <h2>Ação Necessária:</h2>
+    <button onclick="salvarCredenciais()">✅ Salvar Credenciais do Supabase</button>
+    
+    <h2>Resultado:</h2>
+    <div id="result"></div>
+    
+    <script>
+        // Verificar status
+        const credentials_1 = localStorage.getItem('credentials_1');
+        const client_credentials = localStorage.getItem('client_credentials');
+        
+        let statusHtml = '';
+        if (credentials_1) {
+            const creds = JSON.parse(credentials_1);
+            statusHtml += `<p class="success">✅ credentials_1 existe</p>`;
+            statusHtml += `<pre>${JSON.stringify(creds, null, 2)}</pre>`;
+        } else {
+            statusHtml += `<p class="error">❌ credentials_1 NÃO existe</p>`;
+        }
+        
+        if (client_credentials) {
+            statusHtml += `<p class="success">✅ client_credentials existe</p>`;
+            statusHtml += `<pre>${JSON.stringify(JSON.parse(client_credentials), null, 2)}</pre>`;
+        } else {
+            statusHtml += `<p class="error">❌ client_credentials NÃO existe</p>`;
+        }
+        
+        document.getElementById('status').innerHTML = statusHtml;
+        
+        function salvarCredenciais() {
+            const credentials = {
+                supabase: {
+                    url: 'https://axrvyrpefpntacuibyds.supabase.co',
+                    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF4cnZ5cnBlZnBudGFjdWlieWRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY1NTI0MDUsImV4cCI6MjA3MjEyODQwNX0.gxBncGJuDEajfo25UTgPHarg9x48i0esVv7Bqp1Piqc'
+                }
+            };
+            
+            const clientCredentials = {
+                supabase_configured: true,
+                n8n_configured: false,
+                whatsapp: false,
+                evolution_api: false
+            };
+            
+            try {
+                localStorage.setItem('credentials_1', JSON.stringify(credentials));
+                localStorage.setItem('client_credentials', JSON.stringify(clientCredentials));
+                
+                document.getElementById('result').innerHTML = `
+                    <p class="success">✅ Credenciais salvas com sucesso!</p>
+                    <p>Recarregando a página em 2 segundos...</p>
+                `;
+                
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <p class="error">❌ Erro ao salvar: ${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
